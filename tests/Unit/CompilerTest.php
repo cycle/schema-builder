@@ -141,6 +141,32 @@ final class CompilerTest
         ]);
     }
 
+    public function readonlyFieldsAreListed(): void
+    {
+        $entity = new Entity();
+        $entity->setRole('author')->setClass(Author::class);
+        $entity->getFields()->set('id', (new Field())->setType('primary')->setColumn('id')->setReadonly(true));
+        $entity->getFields()->set('name', (new Field())->setType('string')->setColumn('name'));
+        $entity->getFields()->set('email', (new Field())->setType('string')->setColumn('email')->setReadonly(true));
+
+        $r = new Registry(\Mockery::mock(DatabaseProviderInterface::class)->shouldIgnoreMissing());
+        $r->register($entity);
+
+        $schema = (new Compiler())->compile($r);
+
+        Assert::same($schema['author'][SchemaInterface::READONLY_FIELDS], ['id', 'email']);
+    }
+
+    public function schemaWithoutReadonlyFieldsHasNoReadonlySegment(): void
+    {
+        $r = new Registry(\Mockery::mock(DatabaseProviderInterface::class)->shouldIgnoreMissing());
+        $r->register($this->author());
+
+        $schema = (new Compiler())->compile($r);
+
+        Assert::false(\array_key_exists(SchemaInterface::READONLY_FIELDS, $schema['author']));
+    }
+
     public function entityClassesOverrideTheDefaults(): void
     {
         $entity = $this->author();
