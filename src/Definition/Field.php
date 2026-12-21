@@ -34,6 +34,7 @@ final class Field
     private array|string|null $typecast = null;
 
     private ?int $generated = null;
+    private bool $readonly = false;
     private bool $referenced = false;
     private bool $relationGenerated = false;
     private ?string $entityClass = null;
@@ -148,6 +149,21 @@ final class Field
     public function getGenerated(): ?int
     {
         return $this->generated;
+    }
+
+    /**
+     * A readonly field is written by the insert only: the ORM doesn't update it for a stored entity.
+     */
+    public function setReadonly(bool $readonly): self
+    {
+        $this->readonly = $readonly;
+
+        return $this;
+    }
+
+    public function isReadonly(): bool
+    {
+        return $this->readonly;
     }
 
     public function setReferenced(bool $indexed): self

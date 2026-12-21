@@ -86,6 +86,12 @@ final class Compiler
             Schema::GENERATED_FIELDS => $this->renderGeneratedFields($entity),
         ];
 
+        // Set only when there are some: `Schema::READONLY_FIELDS` is absent in the ORM before 2.21.
+        $readonlyFields = $this->renderReadonlyFields($entity);
+        if ($readonlyFields !== []) {
+            $schema[Schema::READONLY_FIELDS] = $readonlyFields;
+        }
+
         // For table inheritance we need to fill specific schema segments
         $inheritance = $entity->getInheritance();
         if ($inheritance instanceof SingleTable) {
@@ -194,6 +200,21 @@ final class Compiler
         foreach ($entity->getFields() as $name => $field) {
             if ($field->getGenerated() !== null) {
                 $schema[$name] = $field->getGenerated();
+            }
+        }
+
+        return $schema;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function renderReadonlyFields(Entity $entity): array
+    {
+        $schema = [];
+        foreach ($entity->getFields() as $name => $field) {
+            if ($field->isReadonly()) {
+                $schema[] = $name;
             }
         }
 
