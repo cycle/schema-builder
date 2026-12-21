@@ -31,7 +31,7 @@
     ],
     "require": {
         "php": ">=8.2",
-        "cycle/orm": "^2.19",
+        "cycle/orm": "dev-feat/readonly-fields as 2.21.0",
         "cycle/database": "^2.24",
         "yiisoft/friendly-exception": "^1.1"
     },
