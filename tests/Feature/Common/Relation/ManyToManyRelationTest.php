@@ -404,7 +404,7 @@ final class ManyToManyRelationTest extends BaseTest
     }
 
     #[Test]
-    #[ExceptDriver(Driver::MySQL)]
+    #[ExceptDriver(Driver::MySQL, Driver::MariaDB)]
     public function testRenderWithoutIndex(): void
     {
         $post = Post::define();

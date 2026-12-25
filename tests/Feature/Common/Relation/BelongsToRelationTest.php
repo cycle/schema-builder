@@ -294,7 +294,7 @@ final class BelongsToRelationTest extends BaseTest
     }
 
     #[Test]
-    #[ExceptDriver(Driver::MySQL)]
+    #[ExceptDriver(Driver::MySQL, Driver::MariaDB)]
     public function testRenderWithoutIndex(): void
     {
         $e = Post::define();
