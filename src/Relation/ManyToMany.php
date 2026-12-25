@@ -141,8 +141,18 @@ final class ManyToMany extends RelationSchema implements InversableInterface
 
         if ($this->options->get(self::INDEX_CREATE)) {
             $index = array_merge($throughSourceFields->getColumnNames(), $throughTargetFields->getColumnNames());
-            if (count($index) > 0 && !$this->hasIndex($table, $index)) {
-                $table->index($index)->unique(!$this->hasIndex($table, $index, strictOrder: false, unique: true));
+            $primaryKeys = $table->getPrimaryKeys();
+            // The primary key already is this unique key; Oracle rejects a second one in the same order.
+            if (count($index) > 0 && $index !== $primaryKeys && !$this->hasIndex($table, $index)) {
+                $sortedIndex = $index;
+                $sortedPrimaryKeys = $primaryKeys;
+                sort($sortedIndex);
+                sort($sortedPrimaryKeys);
+                // As with another unique index over these columns, the one in another order is not unique.
+                $table->index($index)->unique(
+                    $sortedIndex !== $sortedPrimaryKeys
+                    && !$this->hasIndex($table, $index, strictOrder: false, unique: true),
+                );
             }
         }
 
