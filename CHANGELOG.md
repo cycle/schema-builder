@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.13.1](https://github.com/cycle/schema-builder/compare/2.13.0...2.13.1) (2026-12-25)
+
+
+### Continuous Integration
+
+* run the MySQL suites against MariaDB ([#106](https://github.com/cycle/schema-builder/issues/106)) ([43cd055](https://github.com/cycle/schema-builder/commit/43cd055a1f699619dfc3f487c0678f99535a4cac))
+
 ## [2.13.0](https://github.com/cycle/schema-builder/compare/2.12.2...2.13.0) (2026-11-21)
 
 
