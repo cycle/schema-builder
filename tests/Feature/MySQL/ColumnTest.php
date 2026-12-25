@@ -89,7 +89,8 @@ final class ColumnTest extends BaseTest
         Assert::true($table->hasColumn('foo'));
         Assert::array($table->column('foo')->getAttributes())->hasKeys('comment');
         Assert::array($table->column('foo')->getAttributes())->hasKeys('unsigned');
-        Assert::same($table->column('foo')->getDefaultValue(), 0);
+        // MySQL 8 reflects the default of an unsigned tinyint as 0, MariaDB keeps tinyint(1): a boolean.
+        Assert::same($table->column('foo')->getDefaultValue(), $this->driver->pick(mysql: 0, mariadb: false));
         Assert::same($table->column('foo')->getAttributes()['comment'], $comment);
         Assert::same($table->column('foo')->getComment(), $comment);
         Assert::true($table->column('foo')->getAttributes()['unsigned']);
