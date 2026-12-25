@@ -26,6 +26,7 @@ final class GenerateTypecast implements GeneratorInterface
     /**
      * Automatically clarify column types based on table column types.
      *
+     * @param Entity<*> $entity
      */
     protected function compute(Registry $registry, Entity $entity): void
     {
@@ -61,7 +62,7 @@ final class GenerateTypecast implements GeneratorInterface
                 return 'float';
         }
 
-        if (in_array($column->getAbstractType(), ['datetime', 'date', 'time', 'timestamp'])) {
+        if (in_array($column->getAbstractType(), ['datetime', 'date', 'time', 'timestamp'], true)) {
             return 'datetime';
         }
 

@@ -10,6 +10,9 @@ use Yiisoft\FriendlyException\FriendlyExceptionInterface;
 
 class WrongDiscriminatorColumnException extends TableInheritanceException implements FriendlyExceptionInterface
 {
+    /**
+     * @param Entity<*> $entity
+     */
     public function __construct(private Entity $entity, string $discriminatorColumn)
     {
         parent::__construct(sprintf(

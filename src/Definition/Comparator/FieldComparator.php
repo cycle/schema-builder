@@ -8,6 +8,7 @@ use Cycle\Schema\Definition\Field;
 
 final class FieldComparator
 {
+    /** @var non-empty-string|null */
     private $columnName;
 
     /** @var Field[] */

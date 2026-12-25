@@ -26,6 +26,8 @@ final class ResolveInterfaces implements GeneratorInterface
 
     /**
      *
+     * @param Entity<*> $entity
+     *
      * @throws RelationException
      */
     protected function compute(Registry $registry, Entity $entity): void

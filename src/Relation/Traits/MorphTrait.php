@@ -21,13 +21,13 @@ trait MorphTrait
      *
      * @return Entity[]|\Generator
      *
-     * @psalm-return Generator<int, Entity>
+     * @psalm-return Generator<int, Entity<*>>
      */
     protected function findTargets(Registry $registry, string $interface): \Generator
     {
         foreach ($registry as $entity) {
             $class = $entity->getClass();
-            if ($class === null || !in_array($interface, class_implements($class))) {
+            if ($class === null || !in_array($interface, class_implements($class), true)) {
                 continue;
             }
 
@@ -75,6 +75,7 @@ trait MorphTrait
     }
 
     /**
+     * @param Entity<*> $target
      * @param non-empty-string $column
      */
     protected function ensureMorphField(Entity $target, string $column, int $length, bool $nullable = false): void
@@ -96,6 +97,9 @@ trait MorphTrait
         $target->getFields()->set($column, $field);
     }
 
+    /**
+     * @param Entity<*> $source
+     */
     protected function mergeIndex(Registry $registry, Entity $source, FieldMap ...$mergeMaps): void
     {
         $table = $registry->getTableSchema($source);

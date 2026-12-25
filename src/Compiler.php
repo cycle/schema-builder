@@ -63,6 +63,8 @@ final class Compiler
 
     /**
      * Compile entity and relation definitions into packed ORM schema.
+     *
+     * @param Entity<*> $entity
      */
     private function compute(Registry $registry, Entity $entity): void
     {
@@ -150,6 +152,9 @@ final class Compiler
         $this->result[$role] = $schema;
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     private function renderColumns(Entity $entity): array
     {
         // Check field duplicates
@@ -188,6 +193,9 @@ final class Compiler
         return $schema;
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     private function renderGeneratedFields(Entity $entity): array
     {
         $schema = [];
@@ -200,6 +208,9 @@ final class Compiler
         return $schema;
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     private function renderTypecast(Entity $entity): array
     {
         $schema = [];
@@ -212,6 +223,9 @@ final class Compiler
         return $schema;
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     private function renderReferences(Entity $entity): array
     {
         $schema = $entity->getPrimaryFields()->getNames();
@@ -225,6 +239,9 @@ final class Compiler
         return array_unique($schema);
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     private function renderRelations(Registry $registry, Entity $entity, array &$schema): void
     {
         foreach ($registry->getRelations($entity) as $relation) {
@@ -232,6 +249,9 @@ final class Compiler
         }
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     private function renderTypecastHandler(Defaults $defaults, Entity $entity): array|null|string
     {
         $defaults = $defaults[Schema::TYPECAST_HANDLER] ?? [];

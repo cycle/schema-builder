@@ -25,6 +25,9 @@ final class GenerateModifiers implements GeneratorInterface
         return $registry;
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     protected function register(Registry $registry, Entity $entity): void
     {
         $role = $entity->getRole();

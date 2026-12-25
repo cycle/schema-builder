@@ -98,7 +98,7 @@ final class BelongsToMorphed extends RelationSchema implements InversableInterfa
 
     /**
      *
-     * @return Entity[]
+     * @return Entity<*>[]
      */
     public function inverseTargets(Registry $registry): array
     {

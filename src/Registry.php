@@ -16,21 +16,25 @@ use Cycle\Schema\Exception\RelationException;
  */
 final class Registry implements \IteratorAggregate
 {
-    /** @var Entity[] */
+    /** @var Entity<*>[] */
     private array $entities = [];
 
     private DatabaseProviderInterface $dbal;
 
     /**
      * @var \SplObjectStorage<
-     *     Entity,
+     *     Entity<*>,
      *     array{database: string, table: non-empty-string, schema: AbstractTable|null}|null
      * >
      */
     private \SplObjectStorage $tables;
 
+    /** @var \SplObjectStorage<Entity<*>, list<Entity<*>>> */
     private \SplObjectStorage $children;
+
+    /** @var \SplObjectStorage<Entity<*>, array<string, RelationInterface>> */
     private \SplObjectStorage $relations;
+
     private Defaults $defaults;
 
     public function __construct(DatabaseProviderInterface $dbal, ?Defaults $defaults = null)
@@ -42,10 +46,13 @@ final class Registry implements \IteratorAggregate
         $this->defaults = $defaults ?? new Defaults();
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     public function register(Entity $entity): self
     {
         foreach ($this->entities as $e) {
-            if ($e->getRole() == $entity->getRole()) {
+            if ($e->getRole() === $entity->getRole()) {
                 throw new RegistryException("Duplicate entity `{$e->getRole()}`");
             }
         }
@@ -77,12 +84,14 @@ final class Registry implements \IteratorAggregate
      *
      * @param string $role Entity role or class name.
      *
+     * @return Entity<*>
+     *
      * @throws RegistryException
      */
     public function getEntity(string $role): Entity
     {
         foreach ($this->entities as $entity) {
-            if ($entity->getRole() == $role || $entity->getClass() === $role) {
+            if ($entity->getRole() === $role || $entity->getClass() === $role) {
                 return $entity;
             }
         }
@@ -100,6 +109,9 @@ final class Registry implements \IteratorAggregate
      * Be careful! This method merges the parent and child entity schemas.
      * If you don't need to merge schemas {@see Registry::registerChildWithoutMerge()}.
      *
+     * @param Entity<*> $parent
+     * @param Entity<*> $child
+     *
      * @throws RegistryException
      */
     public function registerChild(Entity $parent, Entity $child): void
@@ -110,6 +122,10 @@ final class Registry implements \IteratorAggregate
         $parent->merge($child);
     }
 
+    /**
+     * @param Entity<*> $parent
+     * @param Entity<*> $child
+     */
     public function registerChildWithoutMerge(Entity $parent, Entity $child): void
     {
         if (!$this->hasInstance($parent)) {
@@ -124,7 +140,9 @@ final class Registry implements \IteratorAggregate
     /**
      * Get all assigned children entities.
      *
-     * @return Entity[]
+     * @param Entity<*> $entity
+     *
+     * @return Entity<*>[]
      */
     public function getChildren(Entity $entity): array
     {
@@ -138,6 +156,7 @@ final class Registry implements \IteratorAggregate
     /**
      * Associate entity with table.
      *
+     * @param Entity<*> $entity
      * @param non-empty-string $table
      *
      * @throws RegistryException
@@ -163,6 +182,8 @@ final class Registry implements \IteratorAggregate
     }
 
     /**
+     * @param Entity<*> $entity
+     *
      * @throws RegistryException
      */
     public function hasTable(Entity $entity): bool
@@ -175,6 +196,8 @@ final class Registry implements \IteratorAggregate
     }
 
     /**
+     * @param Entity<*> $entity
+     *
      * @throws RegistryException
      */
     public function getDatabase(Entity $entity): string
@@ -183,6 +206,8 @@ final class Registry implements \IteratorAggregate
     }
 
     /**
+     * @param Entity<*> $entity
+     *
      * @return non-empty-string
      * @throws RegistryException
      *
@@ -193,6 +218,8 @@ final class Registry implements \IteratorAggregate
     }
 
     /**
+     * @param Entity<*> $entity
+     *
      * @throws RegistryException
      */
     public function getTableSchema(Entity $entity): AbstractTable
@@ -211,6 +238,8 @@ final class Registry implements \IteratorAggregate
     /**
      * Create entity relation.
      *
+     * @param Entity<*> $entity
+     *
      * @throws RegistryException
      * @throws RelationException
      */
@@ -226,6 +255,8 @@ final class Registry implements \IteratorAggregate
     }
 
     /**
+     * @param Entity<*> $entity
+     *
      * @throws RegistryException
      */
     public function hasRelation(Entity $entity, string $name): bool
@@ -237,6 +268,9 @@ final class Registry implements \IteratorAggregate
         return isset($this->relations[$entity][$name]);
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     public function getRelation(Entity $entity, string $name): RelationInterface
     {
         if (!$this->hasRelation($entity, $name)) {
@@ -248,6 +282,8 @@ final class Registry implements \IteratorAggregate
 
     /**
      * Get all relations assigned with given entity.
+     *
+     * @param Entity<*> $entity
      *
      * @return RelationInterface[]
      */
@@ -265,12 +301,17 @@ final class Registry implements \IteratorAggregate
         return $this->defaults;
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     protected function hasInstance(Entity $entity): bool
     {
         return array_search($entity, $this->entities, true) !== false;
     }
 
     /**
+     * @param Entity<*> $entity
+     *
      * @return array{database: string, table: non-empty-string, schema: AbstractTable|null}
      *
      * @throws RegistryException

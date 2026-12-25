@@ -127,6 +127,8 @@ abstract class RelationSchema implements RelationInterface
     }
 
     /**
+     * @param Entity<*> $entity
+     *
      * @throws RegistryException
      */
     protected function getPrimaryColumns(Entity $entity): array

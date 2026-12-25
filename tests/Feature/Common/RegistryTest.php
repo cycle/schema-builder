@@ -85,6 +85,31 @@ final class RegistryTest extends BaseTest
     }
 
     #[Test]
+    public function testRegistersRolesThatAreOnlyLooselyEqual(): void
+    {
+        $r = new Registry($this->dbal);
+        $e = (new Entity())->setRole('10');
+        $e2 = (new Entity())->setRole('1e1');
+
+        $r->register($e);
+        $r->register($e2);
+
+        Assert::same($r->getEntity('10'), $e);
+        Assert::same($r->getEntity('1e1'), $e2);
+    }
+
+    #[Test]
+    public function testDoesNotFindAnEntityByALooselyEqualRole(): void
+    {
+        $r = new Registry($this->dbal);
+        $r->register((new Entity())->setRole('1e1'));
+
+        Expect::exception(RegistryException::class);
+
+        $r->getEntity('10');
+    }
+
+    #[Test]
     public function testGetEntityException(): void
     {
         $r = new Registry($this->dbal);

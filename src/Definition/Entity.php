@@ -97,6 +97,7 @@ final class Entity
 
     /**
      * @param non-empty-string $role
+     * @return $this
      */
     public function setRole(string $role): self
     {
@@ -115,6 +116,7 @@ final class Entity
 
     /**
      * @param class-string<TEntity> $class
+     * @return $this
      */
     public function setClass(string $class): self
     {
@@ -133,6 +135,7 @@ final class Entity
 
     /**
      * @param class-string<MapperInterface>|null $mapper
+     * @return $this
      */
     public function setMapper(?string $mapper): self
     {
@@ -151,6 +154,7 @@ final class Entity
 
     /**
      * @param class-string<SourceInterface>|null $source
+     * @return $this
      */
     public function setSource(?string $source): self
     {
@@ -169,6 +173,7 @@ final class Entity
 
     /**
      * @param class-string<ScopeInterface>|null $scope
+     * @return $this
      */
     public function setScope(?string $scope): self
     {
@@ -187,6 +192,7 @@ final class Entity
 
     /**
      * @param class-string<RepositoryInterface<TEntity>>|null $repository
+     * @return $this
      */
     public function setRepository(?string $repository): self
     {
@@ -238,6 +244,9 @@ final class Entity
         return $this->foreignKeys;
     }
 
+    /**
+     * @return $this
+     */
     public function addSchemaModifier(SchemaModifierInterface $modifier): self
     {
         $this->schemaModifiers[] = $modifier->withRole($this->role ?? throw new EntityException(
@@ -255,6 +264,9 @@ final class Entity
         yield from $this->schemaModifiers;
     }
 
+    /**
+     * @return $this
+     */
     public function setSchema(array $schema): self
     {
         $this->schema = $schema;
@@ -269,6 +281,8 @@ final class Entity
 
     /**
      * Merge entity relations and fields.
+     *
+     * @param self<*> $entity
      */
     public function merge(self $entity): void
     {

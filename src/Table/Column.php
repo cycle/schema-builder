@@ -81,7 +81,7 @@ final class Column
 
     public function isPrimary(): bool
     {
-        return $this->field->isPrimary() || in_array($this->type, ['primary', 'bigPrimary']);
+        return $this->field->isPrimary() || in_array($this->type, ['primary', 'bigPrimary'], true);
     }
 
     public function isNullable(): bool
@@ -159,7 +159,7 @@ final class Column
      */
     private function castDefault(AbstractColumn $column)
     {
-        if (in_array($column->getAbstractType(), ['timestamp', 'datetime', 'time', 'date'])) {
+        if (in_array($column->getAbstractType(), ['timestamp', 'datetime', 'time', 'date'], true)) {
             return 0;
         }
 

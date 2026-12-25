@@ -10,6 +10,9 @@ use Yiisoft\FriendlyException\FriendlyExceptionInterface;
 
 class DiscriminatorColumnNotPresentException extends TableInheritanceException implements FriendlyExceptionInterface
 {
+    /**
+     * @param Entity<*> $entity
+     */
     public function __construct(private Entity $entity)
     {
         parent::__construct(sprintf(

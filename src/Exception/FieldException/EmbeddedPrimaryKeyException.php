@@ -10,6 +10,9 @@ use Yiisoft\FriendlyException\FriendlyExceptionInterface;
 
 final class EmbeddedPrimaryKeyException extends FieldException implements FriendlyExceptionInterface
 {
+    /**
+     * @param Entity<*> $embed
+     */
     public function __construct(Entity $embed, string $fieldName)
     {
         parent::__construct("Entity `{$embed->getRole()}` has conflicted field `{$fieldName}`.");

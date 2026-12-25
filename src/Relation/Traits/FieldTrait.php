@@ -16,6 +16,9 @@ use Cycle\Schema\Table\Column;
 
 trait FieldTrait
 {
+    /**
+     * @param Entity<*> $entity
+     */
     protected function getField(Entity $entity, int $field): Field
     {
         try {
@@ -34,6 +37,9 @@ trait FieldTrait
         }
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     protected function getFields(Entity $entity, int $option): FieldMap
     {
         $fields = new FieldMap();
@@ -59,6 +65,10 @@ trait FieldTrait
         return $fields;
     }
 
+    /**
+     * @param Entity<*> $source
+     * @param Entity<*> $target
+     */
     protected function createRelatedFields(
         Entity $source,
         int $sourceKey,
@@ -98,6 +108,9 @@ trait FieldTrait
 
     /**
      * This method tries to replace column names with property names in relations
+     *
+     * @param Entity<*> $source
+     * @param Entity<*> $target
      */
     protected function normalizeContextFields(
         Entity $source,
@@ -128,6 +141,7 @@ trait FieldTrait
     }
 
     /**
+     * @param Entity<*> $target
      * @param non-empty-string $fieldName
      */
     protected function ensureField(Entity $target, string $fieldName, Field $outerField, bool $nullable = false): void

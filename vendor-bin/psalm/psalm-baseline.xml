@@ -3,6 +3,7 @@
   <file src="src/Compiler.php">
     <DocblockTypeContradiction>
       <code><![CDATA[$generator instanceof GeneratorInterface]]></code>
+      <code><![CDATA[\is_object($generator)]]></code>
     </DocblockTypeContradiction>
     <MixedArgument>
       <code><![CDATA[\is_object($generator) ? $generator::class : \var_export($generator, true)]]></code>
@@ -11,21 +12,13 @@
       <code><![CDATA[$defaults]]></code>
       <code><![CDATA[$name]]></code>
     </MixedArgumentTypeCoercion>
-    <MixedAssignment>
-      <code><![CDATA[$defaults]]></code>
-    </MixedAssignment>
-    <RedundantCondition>
-      <code><![CDATA[\var_export($generator, true)]]></code>
-    </RedundantCondition>
     <RedundantConditionGivenDocblockType>
       <code><![CDATA[\assert($modifier instanceof SchemaModifierInterface)]]></code>
+      <code><![CDATA[\var_export($generator, true)]]></code>
     </RedundantConditionGivenDocblockType>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$inheritance->getOuterKey()]]></code>
     </RiskyTruthyFalsyComparison>
-    <TypeDoesNotContainType>
-      <code><![CDATA[\is_object($generator)]]></code>
-    </TypeDoesNotContainType>
   </file>
   <file src="src/Defaults.php">
     <MissingOverrideAttribute>
@@ -36,9 +29,6 @@
     </MissingOverrideAttribute>
   </file>
   <file src="src/Definition/Comparator/FieldComparator.php">
-    <MissingPropertyType>
-      <code><![CDATA[$columnName]]></code>
-    </MissingPropertyType>
     <MixedAssignment>
       <code><![CDATA[$optionValue]]></code>
     </MixedAssignment>
@@ -188,7 +178,6 @@
     </MixedArrayAccess>
     <MixedAssignment>
       <code><![CDATA[$column]]></code>
-      <code><![CDATA[$column]]></code>
       <code><![CDATA[$fk]]></code>
       <code><![CDATA[$fk]]></code>
       <code><![CDATA[$index]]></code>
@@ -197,7 +186,6 @@
     <MixedMethodCall>
       <code><![CDATA[getColumns]]></code>
       <code><![CDATA[getColumns]]></code>
-      <code><![CDATA[getName]]></code>
     </MixedMethodCall>
   </file>
   <file src="src/Generator/RenderModifiers.php">
@@ -249,22 +237,6 @@
     <MissingOverrideAttribute>
       <code><![CDATA[public function getIterator(): \Traversable]]></code>
     </MissingOverrideAttribute>
-    <MixedArrayAccess>
-      <code><![CDATA[$this->relations[$entity][$name]]]></code>
-    </MixedArrayAccess>
-    <MixedArrayAssignment>
-      <code><![CDATA[$children[]]]></code>
-      <code><![CDATA[$relations[$name]]]></code>
-    </MixedArrayAssignment>
-    <MixedAssignment>
-      <code><![CDATA[$children]]></code>
-      <code><![CDATA[$relations]]></code>
-    </MixedAssignment>
-    <MixedReturnStatement>
-      <code><![CDATA[$this->children[$entity]]]></code>
-      <code><![CDATA[$this->relations[$entity]]]></code>
-      <code><![CDATA[$this->relations[$entity][$name]]]></code>
-    </MixedReturnStatement>
   </file>
   <file src="src/Relation/BelongsTo.php">
     <MissingOverrideAttribute>
@@ -403,8 +375,6 @@
   <file src="src/Relation/OptionSchema.php">
     <MixedArgument>
       <code><![CDATA[$ctxValue]]></code>
-      <code><![CDATA[$name]]></code>
-      <code><![CDATA[$name]]></code>
       <code><![CDATA[$replace]]></code>
       <code><![CDATA[$targetOption]]></code>
     </MixedArgument>
@@ -414,13 +384,9 @@
       <code><![CDATA[$name]]></code>
       <code><![CDATA[$option]]></code>
     </MixedArgumentTypeCoercion>
-    <MixedArrayOffset>
-      <code><![CDATA[$r->options[$name]]]></code>
-    </MixedArrayOffset>
     <MixedAssignment>
       <code><![CDATA[$ctxValue]]></code>
       <code><![CDATA[$ctxValue]]></code>
-      <code><![CDATA[$name]]></code>
       <code><![CDATA[$replace]]></code>
       <code><![CDATA[$result[$alias]]]></code>
       <code><![CDATA[$targetOption]]></code>

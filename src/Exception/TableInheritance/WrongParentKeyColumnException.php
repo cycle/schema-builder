@@ -10,6 +10,9 @@ use Yiisoft\FriendlyException\FriendlyExceptionInterface;
 
 class WrongParentKeyColumnException extends TableInheritanceException implements FriendlyExceptionInterface
 {
+    /**
+     * @param Entity<*> $entity
+     */
     public function __construct(private Entity $entity, string $outerKey)
     {
         parent::__construct(sprintf(

@@ -49,6 +49,9 @@ final class SyncTables implements GeneratorInterface
         return $registry;
     }
 
+    /**
+     * @return list<string>
+     */
     private function getRegistryDbList(Registry $registry): array
     {
         $databases = [];
