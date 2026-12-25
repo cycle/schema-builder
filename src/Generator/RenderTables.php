@@ -52,6 +52,8 @@ final class RenderTables implements GeneratorInterface
 
     /**
      * Generate table schema based on given entity definition.
+     *
+     * @param Entity<*> $entity
      */
     private function compute(Registry $registry, Entity $entity): void
     {

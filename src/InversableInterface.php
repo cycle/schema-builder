@@ -14,7 +14,7 @@ interface InversableInterface extends RelationInterface
     /**
      * Return all targets to which relation must be inversed to.
      *
-     * @return Entity[]
+     * @return Entity<*>[]
      */
     public function inverseTargets(Registry $registry): array;
 

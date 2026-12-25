@@ -105,6 +105,9 @@ final class GenerateRelations implements GeneratorInterface
         ];
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     protected function register(Registry $registry, Entity $entity): void
     {
         $role = $entity->getRole();
@@ -133,6 +136,9 @@ final class GenerateRelations implements GeneratorInterface
         }
     }
 
+    /**
+     * @param Entity<*> $entity
+     */
     protected function inverse(Registry $registry, Entity $entity): void
     {
         foreach ($entity->getRelations() as $name => $r) {

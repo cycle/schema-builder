@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Cycle\Schema\Generator;
 
+use Cycle\Database\Schema\AbstractColumn;
 use Cycle\Database\Schema\AbstractTable;
 use Cycle\Database\Schema\ComparatorInterface;
 use Cycle\Schema\GeneratorInterface;
@@ -99,6 +100,7 @@ final class PrintChanges implements GeneratorInterface
         }
 
         foreach ($cmp->alteredColumns() as $column) {
+            /** @var AbstractColumn $column */
             $column = $column[0];
             $this->output->writeln("    - alter column <fg=yellow>[{$column->getName()}]</fg=yellow>");
         }

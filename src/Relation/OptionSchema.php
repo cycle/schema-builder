@@ -27,6 +27,8 @@ final class OptionSchema
 
     /**
      * Create new option set with user provided options.
+     *
+     * @param iterable<array-key, mixed> $options
      */
     public function withOptions(iterable $options): self
     {

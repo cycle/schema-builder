@@ -15,6 +15,9 @@ trait ForeignKeyTrait
 {
     /**
      * Create foreign key between two entities. Only when both entities are located in a same database.
+     *
+     * @param Entity<*> $source
+     * @param Entity<*> $target
      */
     final protected function createForeignKey(
         Registry $registry,
@@ -37,6 +40,9 @@ trait ForeignKeyTrait
     /**
      * Create foreign key between two entities with composite fields. Only when both entities are located
      * in a same database.
+     *
+     * @param Entity<*> $source
+     * @param Entity<*> $target
      */
     final protected function createForeignCompositeKey(
         Registry $registry,

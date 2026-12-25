@@ -100,7 +100,7 @@ final class HasMany extends RelationSchema implements InversableInterface
 
     /**
      *
-     * @return Entity[]
+     * @return Entity<*>[]
      */
     public function inverseTargets(Registry $registry): array
     {
