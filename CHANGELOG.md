@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.13.2](https://github.com/cycle/schema-builder/compare/2.13.1...2.13.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **ManyToMany:** declare no unique index over the pivot's primary key ([#109](https://github.com/cycle/schema-builder/issues/109)) ([07cc87e](https://github.com/cycle/schema-builder/commit/07cc87eefd15d0e950d082bbc1c3244bf534e37d))
+
 ## [2.13.1](https://github.com/cycle/schema-builder/compare/2.13.0...2.13.1) (2026-12-25)
 
 
