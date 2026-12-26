@@ -238,6 +238,79 @@ final class ManyToManyRelationTest extends BaseTest
         \Testo\Assert::true($table->hasForeignKey(['tag_p_id']));
     }
 
+    #[Test]
+    public function testRenderTablesWithoutLinkColumns(): void
+    {
+        $post = Post::define();
+        $tag = Tag::define();
+        $tagContext = TagContext::define();
+
+        $post->getRelations()->remove('author');
+
+        $post->getRelations()->set('tags', new RelationDefinition());
+        $post->getRelations()->get('tags')
+            ->setType('manyToMany')
+            ->setTarget('tag')
+            ->getOptions()
+            ->set('through', 'tagContext')
+            ->set('innerKey', [])
+            ->set('outerKey', [])
+            ->set('throughInnerKey', [])
+            ->set('throughOuterKey', [])
+            ->set('fkCreate', false);
+
+        $r = new Registry($this->dbal);
+        $r->register($post)->linkTable($post, 'default', 'post');
+        $r->register($tag)->linkTable($tag, 'default', 'tag');
+        $r->register($tagContext)->linkTable($tagContext, 'default', 'tag_context');
+
+        (new Compiler())->compile($r, [
+            new GenerateRelations(['manyToMany' => new ManyToMany()]),
+            new RenderTables(),
+            new RenderRelations(),
+        ]);
+
+        // No index over an empty column list.
+        \Testo\Assert::same($r->getTableSchema($tagContext)->getIndexes(), []);
+    }
+
+    #[Test]
+    public function testRenderTablesWithPivotKeyedByLinks(): void
+    {
+        $r = $this->renderPivotKeyedByLinks(tagFirst: false);
+
+        // The primary key already makes the pair unique.
+        \Testo\Assert::false($r->getTableSchema($r->getEntity('tagContext'))->hasIndex(['post_id', 'tag_id']));
+
+        $table = $this->getDriver()->getSchema('tag_context');
+        \Testo\Assert::same($table->getPrimaryKeys(), ['post_id', 'tag_id']);
+        \Testo\Assert::true($table->hasForeignKey(['post_id']));
+        \Testo\Assert::true($table->hasForeignKey(['tag_id']));
+    }
+
+    #[Test]
+    public function testRenderTablesWithPivotKeyedByLinksInReverseOrder(): void
+    {
+        $r = $this->renderPivotKeyedByLinks(tagFirst: true);
+
+        // Lookups by `post_id` keep an index; the primary key already makes the pair unique.
+        $table = $this->getDriver()->getSchema('tag_context');
+        \Testo\Assert::same($table->getPrimaryKeys(), ['tag_id', 'post_id']);
+        $this->assertNonUniqueIndex($r->getTableSchema($r->getEntity('tagContext')), ['post_id', 'tag_id']);
+        $this->assertNonUniqueIndex($table, ['post_id', 'tag_id']);
+    }
+
+    #[Test]
+    public function testRenderTablesWithPivotKeyedByLinksForBothDirections(): void
+    {
+        $r = $this->renderPivotKeyedByLinks(tagFirst: false, inverse: true);
+
+        $declared = $r->getTableSchema($r->getEntity('tagContext'));
+        \Testo\Assert::false($declared->hasIndex(['post_id', 'tag_id']));
+        $this->assertNonUniqueIndex($declared, ['tag_id', 'post_id']);
+        $this->assertNonUniqueIndex($this->getDriver()->getSchema('tag_context'), ['tag_id', 'post_id']);
+    }
+
     /**
      * Unique indexes shouldn't be duplicated. Second unique index should be converted into not unique index
      */
@@ -437,5 +510,58 @@ final class ManyToManyRelationTest extends BaseTest
         $table = $this->getDriver()->getSchema('tag_context');
         \Testo\Assert::false($table->hasIndex(['tag_p_id']));
         \Testo\Assert::false($table->hasIndex(['post_p_id']));
+    }
+
+    /**
+     * @param list<non-empty-string> $columns
+     */
+    private function assertNonUniqueIndex(AbstractTable $table, array $columns): void
+    {
+        $indexes = \array_values(\array_filter(
+            $table->getIndexes(),
+            static fn(AbstractIndex $index): bool => $index->getColumns() === $columns,
+        ));
+        \Testo\Assert::count($indexes, 1);
+        \Testo\Assert::false($indexes[0]->isUnique());
+    }
+
+    /**
+     * @param bool $inverse Declare the inverse relation from the tag too.
+     */
+    private function renderPivotKeyedByLinks(bool $tagFirst, bool $inverse = false): Registry
+    {
+        $post = Post::define();
+        $tag = Tag::define();
+        $tagContext = TagContext::defineKeyedByLinks($tagFirst);
+
+        $post->getRelations()->remove('author');
+
+        $relations = [[$post, 'tags', 'tag', 'post_id', 'tag_id']];
+        $inverse and $relations[] = [$tag, 'posts', 'post', 'tag_id', 'post_id'];
+        foreach ($relations as [$source, $name, $target, $innerKey, $outerKey]) {
+            $source->getRelations()->set($name, new RelationDefinition());
+            $source->getRelations()->get($name)
+                ->setType('manyToMany')
+                ->setTarget($target)
+                ->getOptions()
+                ->set('through', 'tagContext')
+                ->set('throughInnerKey', $innerKey)
+                ->set('throughOuterKey', $outerKey);
+        }
+
+        $r = new Registry($this->dbal);
+        $r->register($post)->linkTable($post, 'default', 'post');
+        $r->register($tag)->linkTable($tag, 'default', 'tag');
+        $r->register($tagContext)->linkTable($tagContext, 'default', 'tag_context');
+
+        (new Compiler())->compile($r, [
+            new GenerateRelations(['manyToMany' => new ManyToMany()]),
+            $t = new RenderTables(),
+            new RenderRelations(),
+        ]);
+
+        $t->getReflector()->run();
+
+        return $r;
     }
 }
