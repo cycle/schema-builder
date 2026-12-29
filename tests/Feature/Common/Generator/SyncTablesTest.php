@@ -62,7 +62,7 @@ final class SyncTablesTest extends BaseTest
         $concurrent->primary('id');
         $concurrent->save();
 
-        Expect::exception(SyncException::class)->withMessageContaining('plain');
+        Expect::exception(SyncException::class)->withMessageContaining($this->driver->pick(oracle: 'ORA-00955', default: 'plain'));
 
         (new SyncTables())->run($r);
     }
