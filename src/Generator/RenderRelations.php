@@ -13,6 +13,7 @@ use Cycle\Schema\Registry;
  */
 final class RenderRelations implements GeneratorInterface
 {
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         foreach ($registry as $entity) {

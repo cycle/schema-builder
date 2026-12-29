@@ -9,6 +9,7 @@ use Cycle\Schema\Registry;
 
 final class ForeignKeys implements GeneratorInterface
 {
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         foreach ($registry as $entity) {

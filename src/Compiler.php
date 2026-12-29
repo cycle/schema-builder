@@ -25,6 +25,7 @@ final class Compiler
      * Compile the registry schema.
      *
      * @param GeneratorInterface[] $generators
+     * @param array<int, mixed> $defaults
      */
     public function compile(Registry $registry, array $generators = [], array $defaults = []): array
     {
@@ -124,7 +125,6 @@ final class Compiler
 
         // Apply modifiers
         foreach ($entity->getSchemaModifiers() as $modifier) {
-            \assert($modifier instanceof SchemaModifierInterface);
             try {
                 $modifier->modifySchema($schema);
             } catch (\Throwable $e) {
@@ -158,7 +158,7 @@ final class Compiler
     private function renderColumns(Entity $entity): array
     {
         // Check field duplicates
-        /** @var Field[][] $fieldGroups */
+        /** @var array<non-empty-string, array<string, Field>> $fieldGroups */
         $fieldGroups = [];
         // Collect and group fields by column name
         foreach ($entity->getFields() as $name => $field) {

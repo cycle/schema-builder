@@ -9,13 +9,13 @@ use Cycle\Schema\Exception\SchemaException;
 use Cycle\Schema\Exception\SchemaModifierException;
 use Cycle\Schema\GeneratorInterface;
 use Cycle\Schema\Registry;
-use Cycle\Schema\SchemaModifierInterface;
 
 /**
  * Generate modifiers based on their schematic definitions.
  */
 final class GenerateModifiers implements GeneratorInterface
 {
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         foreach ($registry as $entity) {
@@ -33,7 +33,6 @@ final class GenerateModifiers implements GeneratorInterface
         $role = $entity->getRole();
         assert($role !== null);
         foreach ($entity->getSchemaModifiers() as $modifier) {
-            \assert($modifier instanceof SchemaModifierInterface);
             try {
                 $modifier->compute($registry);
             } catch (SchemaModifierException $e) {

@@ -43,6 +43,7 @@ final class MorphedHasOne extends RelationSchema
         RelationSchema::MORPH_KEY_LENGTH => 32,
     ];
 
+    #[\Override]
     public function compute(Registry $registry): void
     {
         parent::compute($registry);
@@ -59,14 +60,16 @@ final class MorphedHasOne extends RelationSchema
         );
 
         // create target outer field
-        $this->ensureMorphField(
-            $target,
-            $this->options->get(Relation::MORPH_KEY),
-            $this->options->get(RelationSchema::MORPH_KEY_LENGTH),
-            $this->options->get(Relation::NULLABLE),
-        );
+        /** @var non-empty-string $morphKey */
+        $morphKey = $this->options->get(Relation::MORPH_KEY);
+        /** @var int $morphKeyLength */
+        $morphKeyLength = $this->options->get(RelationSchema::MORPH_KEY_LENGTH);
+        /** @var bool $nullable */
+        $nullable = $this->options->get(Relation::NULLABLE);
+        $this->ensureMorphField($target, $morphKey, $morphKeyLength, $nullable);
     }
 
+    #[\Override]
     public function render(Registry $registry): void
     {
         $target = $registry->getEntity($this->target);

@@ -47,6 +47,7 @@ final class BelongsToMorphed extends RelationSchema implements InversableInterfa
         RelationSchema::MORPH_KEY_LENGTH => 32,
     ];
 
+    #[\Override]
     public function compute(Registry $registry): void
     {
         // compute local key
@@ -63,7 +64,11 @@ final class BelongsToMorphed extends RelationSchema implements InversableInterfa
             'target:primaryKey' => $outerKeys,
         ]);
 
-        $outerKeys = array_combine($outerKeys, (array) $this->options->get(Relation::INNER_KEY));
+        /** @var list<non-empty-string> $innerKeys */
+        $innerKeys = (array) $this->options->get(Relation::INNER_KEY);
+        $outerKeys = array_combine($outerKeys, $innerKeys);
+        /** @var bool $nullable */
+        $nullable = $this->options->get(Relation::NULLABLE);
 
         // create target outer field
         foreach ($outerKeys as $key => $morphKey) {
@@ -73,20 +78,25 @@ final class BelongsToMorphed extends RelationSchema implements InversableInterfa
                 $source,
                 $morphKey,
                 $outerField,
-                $this->options->get(Relation::NULLABLE),
+                $nullable,
             );
         }
 
-        foreach ((array) $this->options->get(Relation::MORPH_KEY) as $key) {
+        /** @var list<non-empty-string> $morphKeys */
+        $morphKeys = (array) $this->options->get(Relation::MORPH_KEY);
+        /** @var int $morphKeyLength */
+        $morphKeyLength = $this->options->get(RelationSchema::MORPH_KEY_LENGTH);
+        foreach ($morphKeys as $key) {
             $this->ensureMorphField(
                 $source,
                 $key,
-                $this->options->get(RelationSchema::MORPH_KEY_LENGTH),
-                $this->options->get(Relation::NULLABLE),
+                $morphKeyLength,
+                $nullable,
             );
         }
     }
 
+    #[\Override]
     public function render(Registry $registry): void
     {
         $source = $registry->getEntity($this->source);
@@ -100,6 +110,7 @@ final class BelongsToMorphed extends RelationSchema implements InversableInterfa
      *
      * @return Entity<*>[]
      */
+    #[\Override]
     public function inverseTargets(Registry $registry): array
     {
         return iterator_to_array($this->findTargets($registry, $this->target));
@@ -110,6 +121,7 @@ final class BelongsToMorphed extends RelationSchema implements InversableInterfa
      * @throws RelationException
      *
      */
+    #[\Override]
     public function inverseRelation(RelationInterface $relation, string $into, ?int $load = null): RelationInterface
     {
         if (!$relation instanceof MorphedHasOne && !$relation instanceof MorphedHasMany) {

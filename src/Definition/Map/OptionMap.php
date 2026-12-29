@@ -11,6 +11,7 @@ use Cycle\Schema\Exception\OptionException;
  */
 final class OptionMap implements \IteratorAggregate
 {
+    /** @var array<string, mixed> */
     private array $options = [];
 
     public function has(string $name): bool
@@ -44,6 +45,7 @@ final class OptionMap implements \IteratorAggregate
         return $this;
     }
 
+    #[\Override]
     public function getIterator(): \ArrayIterator
     {
         return new \ArrayIterator($this->options);

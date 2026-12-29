@@ -73,7 +73,10 @@ final class Entity
     private FieldMap $fields;
     private RelationMap $relations;
     private FieldMap $primaryFields;
+
+    /** @var list<SchemaModifierInterface> */
     private array $schemaModifiers = [];
+
     private ?Inheritance $inheritance = null;
 
     /** @var class-string|null */

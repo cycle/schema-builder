@@ -12,6 +12,7 @@ use Cycle\Schema\Registry;
  */
 final class ResetTables implements GeneratorInterface
 {
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         foreach ($registry as $entity) {
@@ -25,7 +26,7 @@ final class ResetTables implements GeneratorInterface
 
                 // clean up all indexes and columns
                 foreach ($state->getForeignKeys() as $fk) {
-                    $state->forgerForeignKey($fk);
+                    $state->forgetForeignKey($fk);
                 }
 
                 // clean up all indexes and columns

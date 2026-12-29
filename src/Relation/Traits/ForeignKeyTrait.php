@@ -56,12 +56,15 @@ trait ForeignKeyTrait
             return;
         }
 
+        /** @var non-empty-string $fkAction */
         $fkAction = $this->getOptions()->get(RelationSchema::FK_ACTION);
-        $registry->getTableSchema($target)
+        $foreignKey = $registry->getTableSchema($target)
             ->foreignKey($outerFields->getColumnNames(), $indexCreate)
             ->references($registry->getTable($source), $innerFields->getColumnNames())
-            ->onUpdate($fkAction)
-            ->onDelete($this->getOptions()->get(RelationSchema::FK_ON_DELETE) ?? $fkAction);
+            ->onUpdate($fkAction);
+        /** @var non-empty-string|null $fkOnDelete */
+        $fkOnDelete = $this->getOptions()->get(RelationSchema::FK_ON_DELETE);
+        $foreignKey->onDelete($fkOnDelete ?? $fkAction);
     }
 
     abstract protected function getOptions(): OptionSchema;

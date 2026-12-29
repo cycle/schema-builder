@@ -54,6 +54,7 @@ final class HasMany extends RelationSchema implements InversableInterface
         RelationSchema::FK_ON_DELETE => null,
     ];
 
+    #[\Override]
     public function compute(Registry $registry): void
     {
         parent::compute($registry);
@@ -72,6 +73,7 @@ final class HasMany extends RelationSchema implements InversableInterface
         );
     }
 
+    #[\Override]
     public function render(Registry $registry): void
     {
         $source = $registry->getEntity($this->source);
@@ -87,13 +89,15 @@ final class HasMany extends RelationSchema implements InversableInterface
         }
 
         if ($this->options->get(self::FK_CREATE)) {
+            /** @var bool $indexCreate */
+            $indexCreate = $this->options->get(self::INDEX_CREATE);
             $this->createForeignCompositeKey(
                 $registry,
                 $source,
                 $target,
                 $innerFields,
                 $outerFields,
-                $this->options->get(self::INDEX_CREATE),
+                $indexCreate,
             );
         }
     }
@@ -102,6 +106,7 @@ final class HasMany extends RelationSchema implements InversableInterface
      *
      * @return Entity<*>[]
      */
+    #[\Override]
     public function inverseTargets(Registry $registry): array
     {
         return [
@@ -114,6 +119,7 @@ final class HasMany extends RelationSchema implements InversableInterface
      * @throws RelationException
      *
      */
+    #[\Override]
     public function inverseRelation(RelationInterface $relation, string $into, ?int $load = null): RelationInterface
     {
         if (!$relation instanceof BelongsTo && !$relation instanceof RefersTo) {

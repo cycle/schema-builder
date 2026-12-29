@@ -21,14 +21,17 @@ trait FieldTrait
      */
     protected function getField(Entity $entity, int $field): Field
     {
+        /** @var string $name */
+        $name = $this->getOptions()->get($field);
+
         try {
-            return $entity->getFields()->get($this->getOptions()->get($field));
+            return $entity->getFields()->get($name);
         } catch (FieldException $e) {
             throw new RelationException(
                 sprintf(
                     'Field `%s`.`%s` does not exists, referenced by `%s`',
                     $entity->getRole() ?? 'unknown',
-                    $this->getOptions()->get($field),
+                    $name,
                     $this->source,
                 ),
                 $e->getCode(),
@@ -43,6 +46,7 @@ trait FieldTrait
     protected function getFields(Entity $entity, int $option): FieldMap
     {
         $fields = new FieldMap();
+        /** @var list<string> $keys */
         $keys = (array) $this->getOptions()->get($option);
 
         foreach ($keys as $key) {
@@ -76,6 +80,7 @@ trait FieldTrait
         int $targetKey,
     ): void {
         $sourceFields = $this->getFields($source, $sourceKey);
+        /** @var list<non-empty-string> $targetColumns */
         $targetColumns = (array) $this->options->get($targetKey);
 
         $sourceFieldNames = $sourceFields->getNames();
@@ -97,12 +102,9 @@ trait FieldTrait
 
         foreach ($fields as $targetColumn => $sourceFieldName) {
             $sourceField = $sourceFields->get($sourceFieldName);
-            $this->ensureField(
-                $target,
-                $targetColumn,
-                $sourceField,
-                $this->options->get(Relation::NULLABLE),
-            );
+            /** @var bool $nullable */
+            $nullable = $this->options->get(Relation::NULLABLE);
+            $this->ensureField($target, $targetColumn, $sourceField, $nullable);
         }
     }
 
@@ -111,6 +113,7 @@ trait FieldTrait
      *
      * @param Entity<*> $source
      * @param Entity<*> $target
+     * @param list<string> $keys Names of the options that hold field names
      */
     protected function normalizeContextFields(
         Entity $source,
@@ -124,6 +127,7 @@ trait FieldTrait
                 continue;
             }
 
+            /** @var list<string> $columns */
             $columns = (array) $options[$key];
 
             foreach ($columns as $i => $column) {
@@ -167,6 +171,7 @@ trait FieldTrait
         $field->setColumn($fieldName);
         $field->setTypecast($outerField->getTypecast());
         // Copy attributes from outer to target
+        /** @var mixed $v */
         foreach ($outerField->getAttributes() as $k => $v) {
             $field->getAttributes()->set($k, $v);
         }

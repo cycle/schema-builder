@@ -44,6 +44,7 @@ final class RefersTo extends RelationSchema
         RelationSchema::FK_ON_DELETE => null,
     ];
 
+    #[\Override]
     public function compute(Registry $registry): void
     {
         parent::compute($registry);
@@ -62,6 +63,7 @@ final class RefersTo extends RelationSchema
         );
     }
 
+    #[\Override]
     public function render(Registry $registry): void
     {
         $source = $registry->getEntity($this->source);
@@ -77,13 +79,15 @@ final class RefersTo extends RelationSchema
         }
 
         if ($this->options->get(self::FK_CREATE)) {
+            /** @var bool $indexCreate */
+            $indexCreate = $this->options->get(self::INDEX_CREATE);
             $this->createForeignCompositeKey(
                 $registry,
                 $target,
                 $source,
                 $outerFields,
                 $innerFields,
-                $this->options->get(self::INDEX_CREATE),
+                $indexCreate,
             );
         }
     }

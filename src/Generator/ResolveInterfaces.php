@@ -15,6 +15,7 @@ final class ResolveInterfaces implements GeneratorInterface
     // option to indicate that static link resolution is required
     public const STATIC_LINK = 'staticLink';
 
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         foreach ($registry as $entity) {

@@ -37,11 +37,13 @@ final class Defaults implements \ArrayAccess
         return $this;
     }
 
+    #[\Override]
     public function offsetExists(mixed $offset): bool
     {
         return isset($this->defaults[$offset]);
     }
 
+    #[\Override]
     public function offsetGet(mixed $offset): mixed
     {
         return $this->defaults[$offset];
@@ -50,11 +52,13 @@ final class Defaults implements \ArrayAccess
     /**
      * @param int $offset
      */
+    #[\Override]
     public function offsetSet(mixed $offset, mixed $value): void
     {
         $this->defaults[$offset] = $value;
     }
 
+    #[\Override]
     public function offsetUnset(mixed $offset): void
     {
         unset($this->defaults[$offset]);

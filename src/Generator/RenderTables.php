@@ -26,6 +26,7 @@ final class RenderTables implements GeneratorInterface
         $this->reflector = new Reflector();
     }
 
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         foreach ($registry as $entity) {

@@ -22,6 +22,7 @@ final class SyncTables implements GeneratorInterface
      * @throws SyncException
      *
      */
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         foreach ($this->getRegistryDbList($registry) as $dbName) {
