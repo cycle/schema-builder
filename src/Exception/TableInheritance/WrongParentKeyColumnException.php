@@ -22,11 +22,13 @@ class WrongParentKeyColumnException extends TableInheritanceException implements
         ));
     }
 
+    #[\Override]
     public function getName(): string
     {
         return 'Outer key column is not found among parent entity fields.';
     }
 
+    #[\Override]
     public function getSolution(): ?string
     {
         $fields = implode('`, `', $this->entity->getFields()->getNames());

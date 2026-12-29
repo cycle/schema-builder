@@ -22,11 +22,13 @@ class WrongDiscriminatorColumnException extends TableInheritanceException implem
         ));
     }
 
+    #[\Override]
     public function getName(): string
     {
         return 'Discriminator column is not found among the entity fields.';
     }
 
+    #[\Override]
     public function getSolution(): ?string
     {
         $fields = implode('`, `', $this->entity->getFields()->getNames());

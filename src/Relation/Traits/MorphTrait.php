@@ -38,9 +38,9 @@ trait MorphTrait
     /**
      * @param non-empty-string $interface
      *
-     * @return array Tuple [name, Field]
-     * @throws RelationException
+     * @return array{non-empty-list<string>, FieldMap} Primary key names and fields of the morphed parents
      *
+     * @throws RelationException
      */
     protected function findOuterKey(Registry $registry, string $interface): array
     {
@@ -70,6 +70,7 @@ trait MorphTrait
         if ($fields === null) {
             throw new RelationException('Unable to find morphed parent.');
         }
+        \assert($keys !== null);
 
         return [$keys, $fields];
     }
@@ -105,7 +106,6 @@ trait MorphTrait
         $table = $registry->getTableSchema($source);
 
         if ($this->options->get(self::INDEX_CREATE)) {
-            /** @psalm-suppress NamedArgumentNotAllowed */
             $index = array_merge(...array_map(
                 static function (FieldMap $map): array {
                     return $map->getColumnNames();

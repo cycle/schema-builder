@@ -15,6 +15,7 @@ final class ValidateEntities implements GeneratorInterface
      * @throws EntityException
      *
      */
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         foreach ($registry->getIterator() as $entity) {

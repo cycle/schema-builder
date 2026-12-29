@@ -12,9 +12,16 @@ use Cycle\Schema\Exception\OptionException;
 final class OptionSchema
 {
     private array $options = [];
+
+    /** @var array<int, mixed> */
     private array $template = [];
+
+    /** @var array<string, string|list<string>> */
     private array $context = [];
 
+    /**
+     * @param array<string, int> $aliases Option names mapped to the relation option constants
+     */
     public function __construct(private array $aliases) {}
 
     /**
@@ -34,6 +41,7 @@ final class OptionSchema
     {
         $r = clone $this;
 
+        /** @var mixed $value */
         foreach ($options as $name => $value) {
             if (!array_key_exists($name, $r->aliases) && !array_key_exists($name, $r->template)) {
                 throw new OptionException("Undefined relation option `{$name}`");
@@ -48,6 +56,8 @@ final class OptionSchema
     /**
      * Create new option set with option rendering template. Template expect to allocate
      * relation options only in a integer constants.
+     *
+     * @param array<int, mixed> $template
      */
     public function withTemplate(array $template): self
     {
@@ -59,6 +69,8 @@ final class OptionSchema
 
     /**
      * Create new option set with relation context values (i.e. relation name, target name and etc).
+     *
+     * @param array<string, string|list<string>> $context
      */
     public function withContext(array $context): self
     {
@@ -115,7 +127,8 @@ final class OptionSchema
     {
         $result = [];
 
-        foreach ($this->template as $option => $value) {
+        foreach ($this->template as $option => $_) {
+            /** @var mixed $value */
             $value = $this->get($option);
 
             $alias = array_search($option, $this->aliases, true);
@@ -151,6 +164,7 @@ final class OptionSchema
         }
 
         $name = "{{$name}}";
+        /** @var string|list<string> $replace */
         $replace = $this->get($option);
         if (is_array($replace)) {
             return implode('|', array_map(static function (string $replace) use ($name, $target) {

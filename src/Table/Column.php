@@ -61,8 +61,6 @@ final class Column
 
     /**
      * Get column name.
-     *
-     * @psalm-suppress UnusedMethod
      */
     public function getName(): string
     {
@@ -71,8 +69,6 @@ final class Column
 
     /**
      * Get column type.
-     *
-     * @psalm-suppress UnusedMethod
      */
     public function getType(): string
     {

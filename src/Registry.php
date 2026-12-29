@@ -99,6 +99,7 @@ final class Registry implements \IteratorAggregate
         throw new RegistryException("Undefined entity `{$role}`");
     }
 
+    #[\Override]
     public function getIterator(): \Traversable
     {
         return new \ArrayIterator($this->entities);

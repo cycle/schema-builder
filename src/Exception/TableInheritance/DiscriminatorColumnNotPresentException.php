@@ -21,11 +21,13 @@ class DiscriminatorColumnNotPresentException extends TableInheritanceException i
         ));
     }
 
+    #[\Override]
     public function getName(): string
     {
         return 'Discriminator column is not present.';
     }
 
+    #[\Override]
     public function getSolution(): ?string
     {
         $fields = implode('`, `', $this->entity->getFields()->getNames());

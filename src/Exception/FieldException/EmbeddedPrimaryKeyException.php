@@ -18,11 +18,13 @@ final class EmbeddedPrimaryKeyException extends FieldException implements Friend
         parent::__construct("Entity `{$embed->getRole()}` has conflicted field `{$fieldName}`.");
     }
 
+    #[\Override]
     public function getName(): string
     {
         return 'Embedded entity primary key collision';
     }
 
+    #[\Override]
     public function getSolution(): ?string
     {
         return "The primary key of the composite entity must be projected onto the embedded entity.\n"

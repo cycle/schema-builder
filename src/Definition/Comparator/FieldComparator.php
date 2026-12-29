@@ -11,7 +11,7 @@ final class FieldComparator
     /** @var non-empty-string|null */
     private $columnName;
 
-    /** @var Field[] */
+    /** @var array<string, Field> */
     private $fields = [];
 
     public function addField(string $key, Field $field): self
@@ -47,6 +47,7 @@ final class FieldComparator
             $primary = $field->isPrimary() ? ' primary' : '';
             $line = sprintf("%s:\n  type=%s%s", $key, $field->getType(), $primary);
             // Print options
+            /** @var mixed $optionValue */
             foreach ($field->getOptions() as $optionName => $optionValue) {
                 $line .= " {$optionName}=" . var_export($optionValue, true);
             }
@@ -66,6 +67,7 @@ final class FieldComparator
 
         // Compare options content
         $prototype = array_shift($tuples);
+        \assert($prototype !== null);
         foreach ($tuples as $tuple) {
             if (count(array_diff_assoc($prototype, $tuple)) > 0) {
                 return false;
@@ -89,6 +91,7 @@ final class FieldComparator
 
         // Compare options content
         $prototype = array_shift($optionsSet);
+        \assert($prototype !== null);
         foreach ($optionsSet as $options) {
             if (count(array_diff_assoc($prototype, $options)) > 0) {
                 return false;

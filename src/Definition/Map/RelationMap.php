@@ -49,6 +49,7 @@ final class RelationMap implements \IteratorAggregate
     /**
      * @return \Traversable<string, Relation>
      */
+    #[\Override]
     public function getIterator(): \Traversable
     {
         return new \ArrayIterator($this->relations);

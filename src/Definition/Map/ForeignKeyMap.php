@@ -37,11 +37,13 @@ final class ForeignKeyMap implements \IteratorAggregate, \Countable
         return $this;
     }
 
+    #[\Override]
     public function count(): int
     {
         return \count($this->foreignKeys);
     }
 
+    #[\Override]
     public function getIterator(): \Traversable
     {
         return new \ArrayIterator($this->foreignKeys);

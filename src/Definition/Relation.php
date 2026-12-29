@@ -12,11 +12,11 @@ final class Relation
     /** @var OptionMap */
     private $options;
 
-    /** @var string */
-    private $type;
+    /** @var string|null */
+    private $type = null;
 
-    /** @var non-empty-string */
-    private $target;
+    /** @var non-empty-string|null */
+    private $target = null;
 
     /** @var string|null */
     private $inverse = null;

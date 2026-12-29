@@ -27,6 +27,7 @@ abstract class RelationSchema implements RelationInterface
     public const EMBEDDED_PREFIX = 1010;
 
     // options to be excluded from generated schema (helpers)
+    /** @var list<int> */
     protected const EXCLUDE = [
         self::FK_CREATE,
         self::FK_ACTION,
@@ -39,6 +40,7 @@ abstract class RelationSchema implements RelationInterface
     protected const RELATION_TYPE = null;
 
     // name of all required relation options
+    /** @var array<int, mixed> */
     protected const RELATION_SCHEMA = [];
 
     /**
@@ -61,6 +63,7 @@ abstract class RelationSchema implements RelationInterface
     /**
      * @param non-empty-string $role
      */
+    #[\Override]
     public function withRole(string $role): static
     {
         $relation = clone $this;
@@ -68,6 +71,7 @@ abstract class RelationSchema implements RelationInterface
         return $relation;
     }
 
+    #[\Override]
     public function modifySchema(array &$schema): void
     {
         $schema[SchemaInterface::RELATIONS][$this->name] = $this->packSchema();
@@ -77,6 +81,7 @@ abstract class RelationSchema implements RelationInterface
      * @param non-empty-string $source
      * @param non-empty-string $target
      */
+    #[\Override]
     public function withContext(string $name, string $source, string $target, OptionSchema $options): RelationInterface
     {
         $relation = clone $this;
@@ -93,6 +98,7 @@ abstract class RelationSchema implements RelationInterface
         return $relation;
     }
 
+    #[\Override]
     public function compute(Registry $registry): void
     {
         $this->options = $this->options->withContext([
@@ -128,6 +134,8 @@ abstract class RelationSchema implements RelationInterface
 
     /**
      * @param Entity<*> $entity
+     *
+     * @return non-empty-list<string>
      *
      * @throws RegistryException
      */
@@ -181,7 +189,7 @@ abstract class RelationSchema implements RelationInterface
     {
         $schema = [];
 
-        foreach (static::RELATION_SCHEMA as $option => $template) {
+        foreach (static::RELATION_SCHEMA as $option => $_) {
             if (in_array($option, static::EXCLUDE, true)) {
                 continue;
             }

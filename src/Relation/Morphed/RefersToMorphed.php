@@ -48,6 +48,7 @@ final class RefersToMorphed extends RelationSchema
         RelationSchema::MORPH_KEY_LENGTH => 32,
     ];
 
+    #[\Override]
     public function compute(Registry $registry): void
     {
         // compute local key
@@ -64,7 +65,11 @@ final class RefersToMorphed extends RelationSchema
             'target:primaryKey' => $outerKeys,
         ]);
 
-        $outerKeys = array_combine($outerKeys, (array) $this->options->get(Relation::INNER_KEY));
+        /** @var list<non-empty-string> $innerKeys */
+        $innerKeys = (array) $this->options->get(Relation::INNER_KEY);
+        $outerKeys = array_combine($outerKeys, $innerKeys);
+        /** @var bool $nullable */
+        $nullable = $this->options->get(Relation::NULLABLE);
 
         // create source inner field
         foreach ($outerKeys as $key => $innerKey) {
@@ -74,20 +79,25 @@ final class RefersToMorphed extends RelationSchema
                 $source,
                 $innerKey,
                 $outerField,
-                $this->options->get(Relation::NULLABLE),
+                $nullable,
             );
         }
 
-        foreach ((array) $this->options->get(Relation::MORPH_KEY) as $key) {
+        /** @var list<non-empty-string> $morphKeys */
+        $morphKeys = (array) $this->options->get(Relation::MORPH_KEY);
+        /** @var int $morphKeyLength */
+        $morphKeyLength = $this->options->get(RelationSchema::MORPH_KEY_LENGTH);
+        foreach ($morphKeys as $key) {
             $this->ensureMorphField(
                 $source,
                 $key,
-                $this->options->get(RelationSchema::MORPH_KEY_LENGTH),
-                $this->options->get(Relation::NULLABLE),
+                $morphKeyLength,
+                $nullable,
             );
         }
     }
 
+    #[\Override]
     public function render(Registry $registry): void
     {
         $source = $registry->getEntity($this->source);

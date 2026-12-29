@@ -14,9 +14,10 @@ use Cycle\Schema\Exception\FieldException;
  */
 final class FieldMap implements \IteratorAggregate, \Countable
 {
-    /** @var Field[] */
+    /** @var array<string, Field> */
     private $fields = [];
 
+    #[\Override]
     public function count(): int
     {
         return count($this->fields);
@@ -24,6 +25,8 @@ final class FieldMap implements \IteratorAggregate, \Countable
 
     /**
      * Get field column names
+     *
+     * @return list<non-empty-string>
      */
     public function getColumnNames(): array
     {
@@ -34,6 +37,8 @@ final class FieldMap implements \IteratorAggregate, \Countable
 
     /**
      * Get property names
+     *
+     * @return list<string>
      */
     public function getNames(): array
     {
@@ -116,6 +121,7 @@ final class FieldMap implements \IteratorAggregate, \Countable
         return $this;
     }
 
+    #[\Override]
     public function getIterator(): \Traversable
     {
         return new \ArrayIterator($this->fields);
