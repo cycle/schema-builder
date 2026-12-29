@@ -37,7 +37,7 @@ final class ForeignKeyTraitTest extends BaseTest
         $fk = $table->foreignKey(['id']);
         Assert::same($fk->getForeignTable(), 'user');
         Assert::same($fk->getForeignKeys(), ['id']);
-        Assert::same($fk->getUpdateRule(), 'CASCADE');
+        Assert::same($fk->getUpdateRule(), $this->driver->pick(oracle: 'NO ACTION', default: 'CASCADE')); // Oracle has no ON UPDATE
         Assert::same($fk->getDeleteRule(), 'CASCADE');
     }
 

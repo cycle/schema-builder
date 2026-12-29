@@ -61,7 +61,7 @@ final class RenderRelationsTest extends BaseTest
         $fks = $table->getForeignKeys();
         Assert::count($fks, 1);
         $fk = reset($fks);
-        Assert::same($fk->getUpdateRule(), $onUpdateExpected);
+        Assert::same($fk->getUpdateRule(), $this->driver->pick(oracle: 'NO ACTION', default: $onUpdateExpected)); // Oracle has no ON UPDATE
         Assert::same($fk->getDeleteRule(), $onDeleteExpected);
     }
 }

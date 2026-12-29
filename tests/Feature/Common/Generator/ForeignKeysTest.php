@@ -53,7 +53,7 @@ final class ForeignKeysTest extends BaseTest
         Assert::same($expectedFk->getColumns(), ['user_id']);
         Assert::same($expectedFk->getForeignKeys(), ['id']);
         Assert::same($expectedFk->getDeleteRule(), 'CASCADE');
-        Assert::same($expectedFk->getUpdateRule(), 'CASCADE');
+        Assert::same($expectedFk->getUpdateRule(), $this->driver->pick(oracle: 'NO ACTION', default: 'CASCADE')); // Oracle has no ON UPDATE
         Assert::true($expectedFk->hasIndex());
     }
 
