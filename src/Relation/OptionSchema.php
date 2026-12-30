@@ -81,6 +81,21 @@ final class OptionSchema
     }
 
     /**
+     * Create new option set with the given context values overriding the existing ones.
+     *
+     * @param array<string, string|list<string>> $context
+     *
+     * @internal
+     */
+    public function withReplacedContext(array $context): self
+    {
+        $r = clone $this;
+        $r->context = array_replace($r->context, $context);
+
+        return $r;
+    }
+
+    /**
      * Check if option has been defined.
      */
     public function has(int $option): bool

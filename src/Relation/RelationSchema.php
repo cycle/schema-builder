@@ -68,6 +68,11 @@ abstract class RelationSchema implements RelationInterface
     {
         $relation = clone $this;
         $relation->source = $role;
+
+        if (isset($relation->options)) {
+            $relation->options = $relation->options->withReplacedContext(['source:role' => $role]);
+        }
+
         return $relation;
     }
 

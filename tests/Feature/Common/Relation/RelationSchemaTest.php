@@ -8,8 +8,10 @@ use Cycle\Database\Schema\AbstractTable;
 use Cycle\ORM\Relation;
 use Cycle\ORM\SchemaInterface;
 use Cycle\Schema\Registry;
+use Cycle\Schema\Relation\HasOne;
 use Cycle\Schema\Relation\OptionSchema;
 use Cycle\Schema\Relation\RelationSchema;
+use Cycle\Schema\RelationInterface;
 use Cycle\Schema\Tests\Feature\BaseTest;
 use Testo\Assert;
 use Testo\Data\DataProvider;
@@ -59,6 +61,43 @@ final class RelationSchemaTest extends BaseTest
             Relation::NULLABLE => false,
             Relation::CASCADE => true,
         ]);
+    }
+
+    #[Test]
+    public function rebindsTemplatedOptionsToAnotherRole(): void
+    {
+        $relation = (new HasOne())->withContext(
+            'author',
+            'post',
+            'user',
+            (new OptionSchema(['innerKey' => Relation::INNER_KEY]))->withOptions(['innerKey' => 'id']),
+        );
+
+        $rebound = $relation->withRole('comment');
+
+        Assert::same($this->outerKey($rebound), 'comment_id');
+        Assert::same($this->outerKey($relation), 'post_id');
+    }
+
+    #[Test]
+    public function acceptsARoleBeforeTheContext(): void
+    {
+        $relation = (new HasOne())->withRole('comment')->withContext(
+            'author',
+            'post',
+            'user',
+            (new OptionSchema(['innerKey' => Relation::INNER_KEY]))->withOptions(['innerKey' => 'id']),
+        );
+
+        Assert::same($this->outerKey($relation), 'post_id');
+    }
+
+    private function outerKey(RelationInterface $relation): mixed
+    {
+        $schema = [];
+        $relation->modifySchema($schema);
+
+        return $schema[SchemaInterface::RELATIONS]['author'][Relation::SCHEMA][Relation::OUTER_KEY];
     }
 
     private function relation(): RelationSchema
