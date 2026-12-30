@@ -147,6 +147,10 @@ final class ManyToManyRelationCompositePKTest extends BaseTest
         $post = Post::defineCompositePK();
         $tag = Tag::defineCompositePK();
         $tagContext = TagContext::define();
+        // The pivot index holds both slugs: two UTF-8 strings of 255 characters exceed the key size of
+        // a Firebird index.
+        $post->getFields()->get('p_slug')->setType('string(64)');
+        $tag->getFields()->get('p_slug')->setType('string(64)');
 
         $post->getRelations()->remove('author');
 
