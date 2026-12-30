@@ -1,5 +1,31 @@
 # Changelog
 
+## [2.13.2](https://github.com/cycle/schema-builder/compare/2.13.1...2.13.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **Column:** drop the redundant null-coalescing on parsed type options ([#118](https://github.com/cycle/schema-builder/issues/118)) ([52438f5](https://github.com/cycle/schema-builder/commit/52438f5e98cffcf97ad27bc4fbebb3d8c1b32e95))
+* **ManyToMany:** declare no unique index over the pivot's primary key ([#109](https://github.com/cycle/schema-builder/issues/109)) ([07cc87e](https://github.com/cycle/schema-builder/commit/07cc87eefd15d0e950d082bbc1c3244bf534e37d))
+
+
+### Documentation
+
+* link the Codecov badge to the 2.x branch ([#114](https://github.com/cycle/schema-builder/issues/114)) ([1455256](https://github.com/cycle/schema-builder/commit/145525674e18ea4809201ffb73375acdd541d0a1))
+
+
+### Code Refactoring
+
+* move to Psalm 7.58 and fix most of the baseline ([#115](https://github.com/cycle/schema-builder/issues/115)) ([bbd97e8](https://github.com/cycle/schema-builder/commit/bbd97e80d1900a6a400a39ddca3d1813e2e61ed5))
+
+
+### Continuous Integration
+
+* drop the default drivers list ([#119](https://github.com/cycle/schema-builder/issues/119)) ([abcdd33](https://github.com/cycle/schema-builder/commit/abcdd338d17a5d63bf6f91968747fb6fa9c7df6e))
+* mutate only the changed lines in pull requests ([#112](https://github.com/cycle/schema-builder/issues/112)) ([063f375](https://github.com/cycle/schema-builder/commit/063f375db030b29a59d4ee40a975780ec379ba20))
+* run the test suites against Firebird ([#117](https://github.com/cycle/schema-builder/issues/117)) ([c06b483](https://github.com/cycle/schema-builder/commit/c06b4839b432c22ee37fdca423c34e46de97180f))
+* run the test suites against Oracle ([#111](https://github.com/cycle/schema-builder/issues/111)) ([d55568d](https://github.com/cycle/schema-builder/commit/d55568da4853d8887f4fdfcc0d63f01cde865267))
+
 ## [2.13.1](https://github.com/cycle/schema-builder/compare/2.13.0...2.13.1) (2026-12-25)
 
 
