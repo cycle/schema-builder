@@ -53,7 +53,7 @@ final class Column
 
         $column->type = $type['type'];
         if (!empty($type['options'])) {
-            $column->typeOptions = array_map('trim', explode(',', $type['options'] ?? ''));
+            $column->typeOptions = array_map('trim', explode(',', $type['options']));
         }
 
         return $column;
