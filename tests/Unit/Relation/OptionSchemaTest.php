@@ -47,6 +47,18 @@ final class OptionSchemaTest
         Assert::same($options->get(Relation::THROUGH_INNER_KEY), $expected);
     }
 
+    public function replacesOnlyTheGivenContextValues(): void
+    {
+        $options = (new OptionSchema([]))
+            ->withTemplate([Relation::OUTER_KEY => '{relation}_{source:role}'])
+            ->withContext(['relation' => 'author', 'source:role' => 'post']);
+
+        $replaced = $options->withReplacedContext(['source:role' => 'comment']);
+
+        Assert::same($replaced->get(Relation::OUTER_KEY), 'author_comment');
+        Assert::same($options->get(Relation::OUTER_KEY), 'author_post');
+    }
+
     public function testInvalidAlias(): void
     {
         $options = new OptionSchema([
